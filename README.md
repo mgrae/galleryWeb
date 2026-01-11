@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Infinite Image Gallery
 
-## Getting Started
+A high-performance infinite scroll image gallery built with **Next.js 14**, **Tailwind CSS**, and **TanStack Query**.
 
-First, run the development server:
+## 🚀 Features
 
+* **Infinite Scroll**: Seamless loading using `IntersectionObserver`.
+* **Smart Pagination**: Auto-fetches first 5 pages, then pauses for user interaction ("Load More").
+* **Performance**: Optimized images using `next/image` with responsive `sizes` and skeleton loading states.
+* **Monetization Ready**: Integrated Google AdSense (with safe "Mock Mode" for localhost development).
+* **SEO Optimized**: Full metadata, Open Graph tags, and JSON-LD ready.
+* **CORS Handling**: Built-in API proxy to bypass browser restrictions.
+
+## 🛠️ Tech Stack
+
+* **Framework**: Next.js (App Router)
+* **Styling**: Tailwind CSS
+* **State Management**: React Query (TanStack Query)
+* **Language**: TypeScript
+
+## 📦 Getting Started
+
+### 1. Clone & Install
 ```bash
+1. 
+git clone
+cd gallleryWeb
+npm install
+2. Environment Setup
+Create a .env.local file in the root:
+
+Bash
+
+# Optional: Google AdSense ID (Mock mode used if missing/dev)
+NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-xxxxxxxxxxxxxxxx
+
+# Base URL for SEO/OpenGraph
+NEXT_PUBLIC_BASE_URL=localhost:3000
+3. Run Development Server
+Bash
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Open http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+📂 Key Structure
+Plaintext
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+features/
+└─ images/
+   ├─ api.ts              # Fetcher with Proxy logic
+   ├─ hooks/              # Custom hooks (useImages, useImagePagination)
+   └─ components/         # UI (ImageList, ImageCard, Skeletons)
+hooks/
+└─ useIntersectionObserver.ts  # Reusable observer hook
+components/
+└─ AdUnit.tsx             # AdSense component (Mock vs Real logic)
+⚠️ Notes on CORS
+This project uses Next.js Rewrites to proxy API requests. If you see 400/Cors errors, ensure next.config.ts contains the rewrite rule pointing to /api/proxy.
